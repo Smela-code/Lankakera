@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lankakerät</title>
-<meta name="claude:search" content="Lankakerät on suomenkielinen pulmapeli: ruudukossa on samanvärisiä villapampuloita pareittain, ja pelaaja vetää sormella langan parien välille niin, että langat eivät risteä. Ratkaisuja on yksi, ja se täyttää laudan. Valitaan koko (6×6–9×13) ja vaikeus (helppo, keskitaso, vaikea), ja peli arpoo kenttiä loputtomasti. Vaikeammissa on välillä siltoja, joilla langat menevät ristiin, tai madonreikiä, joiden kautta lanka hyppää toisaalle. Vaalea, pehmeän pastellinen ulkoasu ja kello, joka mittaa ratkaisuajan. Samaa lajia kuin Numberlink ja Flow.">
+<meta name="claude:search" content="Lankakerät on suomenkielinen pulmapeli: ruudukossa on samanvärisiä lankakeriä pareittain, ja pelaaja vetää sormella langan parien välille niin, että langat eivät risteä. Ratkaisuja on yksi, ja se täyttää laudan. Valitaan koko (6×6–9×13) ja vaikeus (helppo, keskitaso, vaikea), ja peli arpoo kenttiä loputtomasti. Vaikeammissa on välillä siltoja, joilla langat menevät ristiin, tai madonreikiä, joiden kautta lanka hyppää toisaalle. Vaalea, pehmeän pastellinen ulkoasu ja kello, joka mittaa ratkaisuajan. Samaa lajia kuin Numberlink ja Flow.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6e3e4,#3a2e3d);--ink:light-dark(#4a3546,#f4e6e8);--soft:light-dark(#fdf5f4,#51424f);--on:light-dark(#7a566f,#e6c3cb);--onink:light-dark(#fff,#3a2e3d)}
@@ -44,10 +44,10 @@ select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}option{colo
 <style>
 main>p:empty{display:none}main>p{margin:20px 0 0;max-width:60ch}
 </style>
-<p>Vedä sormella lanka pampulasta toiseen samanväriseen. Langat eivät saa risteä. Oikeita ratkaisuja on vain yksi, ja siinä lauta täyttyy itsestään ilman ylimääräisiä mutkia. Jos vedät toisen langan yli, se katkeaa siitä kohdasta. Vetämällä takaisinpäin lanka lyhenee.</p>
+<p>Vedä sormella lanka kerästä toiseen samanväriseen. Langat eivät saa risteä. Oikeita ratkaisuja on vain yksi, ja siinä lauta täyttyy itsestään ilman ylimääräisiä mutkia. Jos vedät toisen langan yli, se katkeaa siitä kohdasta. Vetämällä takaisinpäin lanka lyhenee.</p>
 <p><b>Helppo:</b> paljon pareja, ja melkein kaikki langat kulkevat lyhintä reittiä. Ei erikoisruutuja.</p>
 <p><b>Keskitaso:</b> pareja on vähemmän, ja vajaa puolet langoista joutuu kiertämään. Noin joka toisessa kentässä on silta tai madonreiät.</p>
-<p><b>Vaikea:</b> vain vähän pareja, langat ovat pitkiä ja noin kaksi kolmesta kiertää. Vierekkäistenkin pampuloiden reitti voi kulkea kaukaa. Useimmissa kentissä on siltoja tai madonreiät.</p>
+<p><b>Vaikea:</b> vain vähän pareja, langat ovat pitkiä ja noin kaksi kolmesta kiertää. Vierekkäistenkin lankakerien reitti voi kulkea kaukaa. Useimmissa kentissä on siltoja tai madonreiät.</p>
 <p><b>Sillat:</b> yksi lanka kulkee sillan yli pystysuunnassa ja toinen sen ali vaakasuunnassa. Sillalla ei voi kääntyä.</p>
 <p><b>Madonreiät:</b> kun lanka menee madonreikään, se tulee ulos toisesta. Nosta sormi ja jatka vetämistä sieltä mihin suuntaan tahansa. Madonreikien läpi mahtuu yksi lanka.</p>
 </main>
@@ -680,7 +680,7 @@ const SEEDS={"6":[["p|21DDRR,02RRDDL,40DRRR,22DRRDD,11RR,05DDDDD,01LDDD",
 // Tasojen ehdot koon mukaan: k = parien määrä, d = kiertävien lankojen osuus, r = päättelyn vaikeusluku
 const LIMITS={"6": [{"k": [6, 7], "d": [0.05, 0.27], "r": [0, 12]}, {"k": [5, 6], "d": [0.3, 0.5], "r": [3, 60]}, {"k": [4, 5], "d": [0.55, 0.78], "r": [8, 800]}], "8": [{"k": [9, 10], "d": [0.05, 0.27], "r": [0, 40]}, {"k": [7, 9], "d": [0.3, 0.5], "r": [10, 180]}, {"k": [5, 7], "d": [0.55, 0.78], "r": [90, 800]}], "9x11": [{"k": [11, 12], "d": [0.05, 0.27], "r": [0, 90]}, {"k": [9, 11], "d": [0.3, 0.5], "r": [40, 320]}, {"k": [7, 10], "d": [0.55, 0.78], "r": [120, 800]}], "9x13": [{"k": [12, 12], "d": [0.05, 0.27], "r": [0, 180]}, {"k": [10, 12], "d": [0.3, 0.5], "r": [90, 420]}, {"k": [9, 12], "d": [0.55, 0.78], "r": [200, 900]}]};
 const COL=['#c8544f','#4a78b0','#e5b63f','#5b9760','#dd8547','#6bb8bd','#e59db4','#57505c','#9377b8','#a9b556','#8f6549','#a09da8'];
-// Raidalliset värit: samat vinoraidat pampulassa ja langassa
+// Raidalliset värit: samat vinoraidat kerässä ja langassa
 const STRIPED=[7,9,10,11];
 const NAME=['punainen','sininen','keltainen','vihreä','oranssi','turkoosi','pinkki','hiilenmusta','violetti','oliivinvihreä','ruskea','harmaa'];
 const SIZES=['6','8','9x11','9x13'],DIFF=['Helppo','Keskitaso','Vaikea'],$=i=>document.getElementById(i),svg=$('board'),KEY='pampulat-3';
@@ -704,7 +704,7 @@ function load(){
   ends=sol.map(p=>[p[0],p[p.length-1]]);paths=C.paths?C.paths.map(p=>[...p]):sol.map(()=>[]);
   undo=[];drag=null;won=false;mark=0;tick();build();check(false);menus();
 }
-// Pampulan pörröinen reuna
+// Lankakerän pörröinen reuna
 function fuzz(r){let d='';const N=44;for(let i=0;i<N;i++){const a=i/N*2*Math.PI,q=i%2?r*.87:r*(.97+.05*Math.sin(i*7));d+=(i?'L':'M')+(q*Math.cos(a)).toFixed(1)+' '+(q*Math.sin(a)).toFixed(1)}return d+'Z'}
 function tufts(){let d='';for(let i=0;i<30;i++){const a=i*2.4,r=5.4*Math.sqrt(i),x=r*Math.cos(a),y=r*Math.sin(a);d+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*6).toFixed(1)} ${(Math.sin(a)*6).toFixed(1)}`}return d}
 function build(){
@@ -744,7 +744,7 @@ function begin(){tick();st.cur[key].on=true}
 function check(live){
   const f=draw(),k=paths.filter((_,i)=>full(i)).length,N=paths.length;
   const w=k===N;
-  $('msg').textContent=w?`Valmis! Aika ${clock()}.`:f?`Pareja yhdistetty ${k}/${N}`:bridges.length?'Sillalla kaksi lankaa pääsee ristiin. Yli ja ali kuljetaan suoraan.':holes.length?'Lanka, joka menee madonreikään, tulee ulos toisesta.':'Yhdistä samanväriset pampulat.';
+  $('msg').textContent=w?`Valmis! Aika ${clock()}.`:f?`Pareja yhdistetty ${k}/${N}`:bridges.length?'Sillalla kaksi lankaa pääsee ristiin. Yli ja ali kuljetaan suoraan.':holes.length?'Lanka, joka menee madonreikään, tulee ulos toisesta.':'Yhdistä samanväriset lankakerät.';
   if(!w&&drag?.hold!=null)$('msg').textContent='Lanka hyppäsi! Jatka toisesta madonreiästä.';
   if(w&&!drag&&!won){tick();won=true;st.cur[key].won=true;$('msg').textContent=`Valmis! Aika ${clock()}.`;svg.classList.add('win');menus()}
   document.body.classList.toggle('done',won);if(!won)svg.classList.remove('win');

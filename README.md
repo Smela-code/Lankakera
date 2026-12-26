@@ -1,6 +1,6 @@
 # Lankakerät
 
-Pieni pulmapeli selaimeen. Vedä sormella lanka pampulasta toiseen samanväriseen niin, etteivät langat risteä. Jokaisessa kentässä on vain yksi ratkaisu, ja se täyttää koko laudan.
+Pieni pulmapeli selaimeen. Vedä sormella lanka kerästä toiseen samanväriseen niin, etteivät langat risteä. Jokaisessa kentässä on vain yksi ratkaisu, ja se täyttää koko laudan.
 
 - Koot 6×6, 8×8, 9×11 ja 9×13
 - Vaikeustasot helppo, keskitaso ja vaikea
