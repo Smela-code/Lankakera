@@ -25,7 +25,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weig
 select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}option{color:#4a3546;background:#fff}
 </style>
 <header><!-- Nosta versionumeroa jokaisessa päivityksessä -->
-<h1>Lankakerät <small id="ver">v. 1.04</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
+<h1>Lankakerät <small id="ver">v. 1.05</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
 <div id="pick"><select id="size" aria-label="Kentän koko"></select><select id="diff" aria-label="Vaikeustaso"></select></div>
 <style>
 #board{display:block;width:100%;max-width:calc((100dvh - 240px)*var(--r,1));min-width:min(100%,335px);margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
@@ -752,7 +752,8 @@ function build(){
   holes.flat().forEach(c=>{const [x,y]=xy(c);h+=`<g transform="translate(${x} ${y})" id="h${c}" pointer-events="none"><g clip-path="url(#rim)"><circle r="41" fill="url(#wall)"/><circle cx="-13" cy="-15" r="45" fill="url(#deep)"/></g></g>`});
   h+='<g id="yarn" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"></g><g id="over" fill="none" pointer-events="none"></g>';
   holes.flat().forEach(c=>{const [x,y]=xy(c);h+=`<circle cx="${x-4}" cy="${y-4}" r="31" fill="url(#ink)" pointer-events="none"/>`});
-  ends.forEach((e,i)=>e.forEach((c,j)=>{const [x,y]=xy(c);h+=`<g transform="translate(${x} ${y})"><g class="pom" id="p${i}-${j}" style="--i:${i}">${ball(i,(i+j+c%2)%4,(c*53+i*31)%4*24-36)}</g></g>`}));
+  const e0=ends[0][0]; // kuvio ja asento riippuvat vain väristä ja kentästä: parin kerät ovat aina samanlaiset
+  ends.forEach((e,i)=>e.forEach((c,j)=>{const [x,y]=xy(c);h+=`<g transform="translate(${x} ${y})"><g class="pom" id="p${i}-${j}" style="--i:${i}">${ball(i,(i+e0)%4,((i>>2)+i+e0)%4*24-36)}</g></g>`}));
   svg.innerHTML=h;
 }
 const axis=(p,k)=>Math.abs(p[k]-p[k-1])===1?'h':'v';
