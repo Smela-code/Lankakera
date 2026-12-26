@@ -25,10 +25,12 @@ select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weig
 select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}option{color:#4a3546;background:#fff}
 </style>
 <header><!-- Nosta versionumeroa jokaisessa päivityksessä -->
-<h1>Lankakerät <small id="ver">v. 1.01</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
+<h1>Lankakerät <small id="ver">v. 1.02</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
 <div id="pick"><select id="size" aria-label="Kentän koko"></select><select id="diff" aria-label="Vaikeustaso"></select></div>
 <style>
 #board{display:block;width:100%;max-width:calc((100dvh - 240px)*var(--r,1));min-width:min(100%,335px);margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+/* Puhelimella kaikki koot ovat yhtä leveitä; korkeampi lauta saa jatkua alemmas */
+@media(max-width:600px) and (orientation:portrait){#board{max-width:none}}
 .pom{transform-box:fill-box;transform-origin:center;pointer-events:none}
 .pop{animation:pop .35s ease-out}.win .pom{animation:pop .5s ease-in-out calc(var(--i)*60ms) 2}
 .out{animation:pop .5s ease-out 2;transform-box:fill-box;transform-origin:center}
