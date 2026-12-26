@@ -704,16 +704,28 @@ function load(){
   ends=sol.map(p=>[p[0],p[p.length-1]]);paths=C.paths?C.paths.map(p=>[...p]):sol.map(()=>[]);
   undo=[];drag=null;won=false;mark=0;tick();build();check(false);menus();
 }
+// Villan pinta: toistuva laatta (50×50) pieniä kuituja. fib = kuidut langan pinnalla, hair0… = reunoista törröttävä nukka langan värissä.
+let wool='';
+function fibres(){
+  if(wool)return wool;let q=11;const R=()=>(q=q*16807%2147483647)/2147483647;
+  const hairs=(n,len,turn)=>{let d='';for(let i=0;i<n;i++){const x=R()*50,y=R()*50,a=turn+(R()-.5)*(turn?1.1:6.3),l=len*(.6+R()*.8),b=(R()-.5)*l*.7,
+      dx=Math.cos(a)*l,dy=Math.sin(a)*l,cx=dx/2-Math.sin(a)*b,cy=dy/2+Math.cos(a)*b;
+    // sama kuitu myös naapurilaattojen puolelta, jotta sauma ei näy
+    for(const ox of[0,-50,50])for(const oy of[0,-50,50])if(x+ox>-14&&x+ox<64&&y+oy>-14&&y+oy<64)d+=`M${(x+ox).toFixed(1)} ${(y+oy).toFixed(1)}q${cx.toFixed(1)} ${cy.toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}`}return d};
+  const tile=(id,x)=>`<pattern id="${id}" width="50" height="50" patternUnits="userSpaceOnUse"><g fill="none" stroke-linecap="round">${x}</g></pattern>`;
+  wool=tile('fib',`<path d="${hairs(46,9,-.8)}" stroke="#2a1230" stroke-opacity=".2" stroke-width="1.1"/><path d="${hairs(46,9,-.8)}" stroke="#fff" stroke-opacity=".34" stroke-width="1.1"/><path d="${hairs(16,7,0)}" stroke="#fff" stroke-opacity=".3" stroke-width=".9"/>`);
+  const h=hairs(95,9,0);COL.forEach((c,i)=>wool+=tile('hair'+i,`<path d="${h}" stroke="${c}" stroke-opacity=".75" stroke-width="1.2"/>`));
+  return wool}
 // Lankakerä: pohjakierros ja kaksi sen yli ristiin kiedottua lankakimppua. Raidallisissa väreissä joka toinen säie on valkoinen.
 function ball(i){
   const C=COL[i],S=STRIPED.includes(i),arc=(k,b)=>`M-46 ${k}Q0 ${k+b} 46 ${k}`;
   // säikeet kohdissa k0..k1; kaarevuus kasvaa reunaa kohti, jotta pallo näyttää pyöreältä
   const wind=(turn,k0,k1,gap,bend)=>{let h='',n=0;const top=arc(k0,bend(k0)),low=`L46 ${k1}Q0 ${k1+bend(k1)} -46 ${k1}Z`;
     h+=`<path d="${top}${low}" fill="${C}" stroke="#2a1230" stroke-opacity=".5" stroke-width="3"/>`;
-    for(let k=k0+gap/2;k<k1;k+=gap,n++)if(S&&n%2===0)h+=`<path d="${arc(k,bend(k))}" stroke="#fff" stroke-width="${gap*.82}" fill="none"/>`;
+    for(let k=k0+gap/2;k<k1;k+=gap,n++)if(S&&n%2===0)h+=`<path d="${arc(k,bend(k))}" stroke="#f8f2ea" stroke-width="${gap*.82}" fill="none"/>`;
     for(let k=k0+gap;k<k1-1;k+=gap)h+=`<path d="${arc(k,bend(k))}" stroke="#2a1230" stroke-opacity=".34" stroke-width="2" fill="none"/>`;
     return `<g transform="rotate(${turn})">${h}</g>`};
-  return `<circle cx="3" cy="6" r="38" fill="#4a3546" opacity=".25"/><circle r="38" fill="${C}"/><g clip-path="url(#round)">${wind(48,-48,48,8,k=>k*.6)}${wind(-14,4,48,8,()=>20)}${wind(-52,-20,10,7.5,()=>-14)}<circle r="38" fill="url(#shade)"/></g>`}
+  return `<circle cx="3" cy="6" r="38" fill="#4a3546" opacity=".25"/><circle r="38" fill="none" stroke="url(#hair${i})" stroke-width="11"/><circle r="38" fill="${C}"/><g clip-path="url(#round)">${wind(48,-48,48,8,k=>k*.6)}${wind(-14,4,48,8,()=>20)}${wind(-52,-20,10,7.5,()=>-14)}<circle r="38" fill="url(#fib)"/><circle r="38" fill="url(#shade)"/></g>`}
 function build(){
   const W=n*100,Y=H*100;svg.setAttribute('viewBox',`-22 -22 ${W+44} ${Y+52}`);svg.style.setProperty('--r',n/H);
   let h=`<rect x="-20" y="-10" width="${W+40}" height="${Y+40}" rx="40" fill="#8a6b7e" opacity=".35"/><rect x="-20" y="-20" width="${W+40}" height="${Y+40}" rx="40" fill="#d6c1cb"/><rect x="-10" y="-10" width="${W+20}" height="${Y+20}" rx="31" fill="none" stroke="#fbf3f3" stroke-width="3" stroke-dasharray="13 9" stroke-linecap="round"/>`;
@@ -721,7 +733,7 @@ function build(){
   bridges.forEach(c=>{const [x,y]=xy(c);h+=`<rect x="${x-46}" y="${y-46}" width="92" height="92" rx="16" fill="#e6d8de"/><path d="M${x-46} ${y}h92" stroke="#b9a2b0" stroke-width="44"/>`});
   // Madonreikä kuin kaivo: valo tulee viistosti ylävasemmalta ja osuu vastakkaiseen seinään. Varjo (ink) nielaisee langan pään.
   // Nyörin kierre (cord, candy): vinoraidat ovat koko laudalle yhteiset, joten ne jatkuvat katkeamatta mutkissa ja silloilla
-  h+='<defs><linearGradient id="cord" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="10" y2="10"><stop offset="0" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.38" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.42" stop-color="#2a1230" stop-opacity="0.28"/><stop offset="0.58" stop-color="#2a1230" stop-opacity="0.28"/><stop offset="0.62" stop-color="#2a1230" stop-opacity="0"/><stop offset="1" stop-color="#2a1230" stop-opacity="0"/></linearGradient><linearGradient id="candy" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="12.5" y2="12.5"><stop offset="0" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.23" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.25" stop-color="#2a1230" stop-opacity="0.25"/><stop offset="0.29" stop-color="#2a1230" stop-opacity="0.25"/><stop offset="0.31" stop-color="#fff" stop-opacity="1"/><stop offset="0.69" stop-color="#fff" stop-opacity="1"/><stop offset="0.71" stop-color="#2a1230" stop-opacity="0.25"/><stop offset="0.75" stop-color="#2a1230" stop-opacity="0.25"/><stop offset="0.77" stop-color="#2a1230" stop-opacity="0"/><stop offset="1" stop-color="#2a1230" stop-opacity="0"/></linearGradient><linearGradient id="wall" x1=".16" y1=".12" x2=".86" y2=".9"><stop offset="0" stop-color="#1c1622"/><stop offset=".5" stop-color="#4a4450"/><stop offset="1" stop-color="#b9b4bd"/></linearGradient><radialGradient id="deep"><stop offset=".55" stop-color="#17111c"/><stop offset="1" stop-color="#17111c" stop-opacity="0"/></radialGradient><radialGradient id="ink"><stop offset=".73" stop-color="#17111c"/><stop offset="1" stop-color="#17111c" stop-opacity="0"/></radialGradient><clipPath id="round"><circle r="38"/></clipPath><radialGradient id="shade" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a1230" stop-opacity="0"/><stop offset="1" stop-color="#2a1230" stop-opacity=".34"/></radialGradient><clipPath id="rim"><circle r="41"/></clipPath></defs>';
+  h+='<defs><linearGradient id="cord" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="10" y2="10"><stop offset="0" stop-color="#2a1230" stop-opacity="0.34"/><stop offset="0.14" stop-color="#2a1230" stop-opacity="0.12"/><stop offset="0.34" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.36" stop-color="#fff" stop-opacity="0"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.74" stop-color="#fff" stop-opacity="0"/><stop offset="0.76" stop-color="#2a1230" stop-opacity="0"/><stop offset="0.9" stop-color="#2a1230" stop-opacity="0.14"/><stop offset="1" stop-color="#2a1230" stop-opacity="0.34"/></linearGradient><linearGradient id="candy" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="12.5" y2="12.5"><stop offset="0" stop-color="#2a1230" stop-opacity="0.0"/><stop offset="0.16" stop-color="#2a1230" stop-opacity="0.06"/><stop offset="0.25" stop-color="#2a1230" stop-opacity="0.3"/><stop offset="0.3" stop-color="#cfc4c6" stop-opacity="0.95"/><stop offset="0.38" stop-color="#f8f2ea" stop-opacity="1"/><stop offset="0.62" stop-color="#f8f2ea" stop-opacity="1"/><stop offset="0.7" stop-color="#cfc4c6" stop-opacity="0.95"/><stop offset="0.75" stop-color="#2a1230" stop-opacity="0.3"/><stop offset="0.84" stop-color="#2a1230" stop-opacity="0.06"/><stop offset="1" stop-color="#2a1230" stop-opacity="0"/></linearGradient><linearGradient id="wall" x1=".16" y1=".12" x2=".86" y2=".9"><stop offset="0" stop-color="#1c1622"/><stop offset=".5" stop-color="#4a4450"/><stop offset="1" stop-color="#b9b4bd"/></linearGradient><radialGradient id="deep"><stop offset=".55" stop-color="#17111c"/><stop offset="1" stop-color="#17111c" stop-opacity="0"/></radialGradient><radialGradient id="ink"><stop offset=".73" stop-color="#17111c"/><stop offset="1" stop-color="#17111c" stop-opacity="0"/></radialGradient><clipPath id="round"><circle r="38"/></clipPath>'+fibres()+'<radialGradient id="shade" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#2a1230" stop-opacity="0"/><stop offset="1" stop-color="#2a1230" stop-opacity=".34"/></radialGradient><clipPath id="rim"><circle r="41"/></clipPath></defs>';
   holes.flat().forEach(c=>{const [x,y]=xy(c);h+=`<g transform="translate(${x} ${y})" id="h${c}" pointer-events="none"><g clip-path="url(#rim)"><circle r="41" fill="url(#wall)"/><circle cx="-13" cy="-15" r="45" fill="url(#deep)"/></g></g>`});
   h+='<g id="yarn" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"></g><g id="over" fill="none" pointer-events="none"></g>';
   holes.flat().forEach(c=>{const [x,y]=xy(c);h+=`<circle cx="${x-4}" cy="${y-4}" r="31" fill="url(#ink)" pointer-events="none"/>`});
@@ -731,14 +743,17 @@ function build(){
 const axis=(p,k)=>Math.abs(p[k]-p[k-1])===1?'h':'v';
 function draw(){
   const fill={};let h='';
-  const yarn=(d,i)=>`<path d="${d}" stroke="#4a3546" stroke-opacity=".22" stroke-width="34" transform="translate(2 5)"/><path d="${d}" stroke="${COL[i]}" stroke-width="32"/><path d="${d}" stroke="url(#${STRIPED.includes(i)?'candy':'cord'})" stroke-width="32"/>`;
+  // Villalanka kerroksittain: varjo, nukka, kuhmuinen reuna, pyöreys, kierteen säikeet, kuidut
+  const yarn=(d,i,flat)=>{const p=(c,w,x='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" ${x}/>`,C=COL[i];
+    return p('#4a3546',33,'stroke-opacity=".22" transform="translate(2 5)"')+p(`url(#hair${i})`,43)+p(C,37,'stroke-opacity=".3"')+p(C,30)+p(C,33,flat?'':'stroke-dasharray="0 12.5" stroke-linecap="round"')
+      +p('#2a1230',32,'stroke-opacity=".13"')+p(C,23,'stroke-opacity=".75"')+p(`url(#${STRIPED.includes(i)?'candy':'cord'})`,32)+p('url(#fib)',33)};
   paths.forEach((p,i)=>{p.forEach(c=>fill[c]=i);if(p.length<2)return;
     h+=yarn(p.map((c,j)=>(j&&mate[c]!==p[j-1]?'L':'M')+xy(c).join(' ')).join(''),i)});
   // Sillan kansi peittää vaakalangan; pystylanka kulkee kannen päällä
   let o='';for(const c of bridges){const [x,y]=xy(c);
     o+=`<rect x="${x-29}" y="${y-44}" width="58" height="92" rx="6" fill="#4a3546" opacity=".28"/><rect x="${x-29}" y="${y-48}" width="58" height="92" rx="6" fill="#d9a066"/><path d="M${x-25} ${y-32}h50m-50 20h50m-50 20h50m-50 20h50" stroke="#8a5a34" stroke-width="3"/><path d="M${x-27} ${y-48}v92m54 -92v92" stroke="#f3cf9c" stroke-width="6"/>`;
     paths.forEach((p,i)=>{const k=p.indexOf(c);if(k<0||axis(p,k)!=='v')return;const up=p[k-1]<c?-1:1,z=k===p.length-1?0:-up;
-      o+=`<g stroke-linecap="${z?'butt':'round'}">${yarn(`M${x} ${y+50*up}L${x} ${y+50*z}`,i)}</g>`})}
+      o+=`<g stroke-linecap="${z?'butt':'round'}">${yarn(`M${x} ${y+50*up}L${x} ${y+50*z}`,i,true)}</g>`})}
   $('yarn').innerHTML=h;$('over').innerHTML=o;
   for(let c=0;c<n*H;c++){const e=$('c'+c),i=fill[c];e.style.fill=i==null||bridges.includes(c)?'':`color-mix(in srgb,${COL[i]} 32%,#f3eaec)`}
   return Object.keys(fill).length;
@@ -807,9 +822,9 @@ svg.addEventListener('pointerdown',e=>{
   e.preventDefault();drag.pid=e.pointerId;drag.x=e.clientX;drag.y=e.clientY;try{svg.setPointerCapture(e.pointerId)}catch(_){}check(true)});
 svg.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.pid)return;
-  const {x,y}=drag,w=svg.getBoundingClientRect().width/n/4,N=Math.max(1,Math.ceil(Math.hypot(e.clientX-x,e.clientY-y)/w));
+  const was=paths.join('|');const {x,y}=drag,w=svg.getBoundingClientRect().width/n/4,N=Math.max(1,Math.ceil(Math.hypot(e.clientX-x,e.clientY-y)/w));
   for(let s=1;s<=N;s++){const c=cellAt(x+(e.clientX-x)*s/N,y+(e.clientY-y)*s/N);if(c>=0)toward(c)}
-  drag.x=e.clientX;drag.y=e.clientY;check(true)});
+  drag.x=e.clientX;drag.y=e.clientY;if(paths.join('|')!==was)check(true)});
 function end(e){
   if(!drag||e.pointerId!==drag.pid)return;const b=drag.before;
   if(paths[drag.i].length<2)paths[drag.i]=[];
