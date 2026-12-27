@@ -25,7 +25,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weig
 select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}option{color:#4a3546;background:#fff}
 </style>
 <header><!-- Nosta versionumeroa jokaisessa päivityksessä -->
-<h1>Lankakerät <small id="ver">v. 1.08</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
+<h1>Lankakerät <small id="ver">v. 1.09</small></h1><b id="clock" role="timer" aria-label="Aika">0:00</b></header>
 <div id="pick"><select id="size" aria-label="Kentän koko"></select><select id="diff" aria-label="Vaikeustaso"></select></div>
 <style>
 #board{display:block;width:100%;max-width:calc((100dvh - 240px)*var(--r,1));min-width:min(100%,335px);margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
@@ -683,10 +683,10 @@ const SEEDS={"6":[["p|21DDRR,02RRDDL,40DRRR,22DRRDD,11RR,05DDDDD,01LDDD",
 "h3176|54DDDLDD,00RRRDRRRDDD,65DDDLDDLLUUUUR,52LDDDDDDDRRR,17DDDDLLUUULLLLL,10RR,77RDDDDDLLLUURU,32RRD,86RDDDL,62RUULLLDDDDDDDD,04RRRRDDDDDDLLDJL"]]};
 // Tasojen ehdot koon mukaan: k = parien määrä, d = kiertävien lankojen osuus, r = päättelyn vaikeusluku
 const LIMITS={"6": [{"k": [6, 7], "d": [0.05, 0.27], "r": [0, 12]}, {"k": [5, 6], "d": [0.3, 0.5], "r": [3, 60]}, {"k": [4, 5], "d": [0.55, 0.78], "r": [8, 800]}], "8": [{"k": [9, 10], "d": [0.05, 0.27], "r": [0, 40]}, {"k": [7, 9], "d": [0.3, 0.5], "r": [10, 180]}, {"k": [5, 7], "d": [0.55, 0.78], "r": [90, 800]}], "9x11": [{"k": [11, 12], "d": [0.05, 0.27], "r": [0, 90]}, {"k": [9, 11], "d": [0.3, 0.5], "r": [40, 320]}, {"k": [7, 10], "d": [0.55, 0.78], "r": [120, 800]}], "9x13": [{"k": [12, 12], "d": [0.05, 0.27], "r": [0, 180]}, {"k": [10, 12], "d": [0.3, 0.5], "r": [90, 420]}, {"k": [9, 12], "d": [0.55, 0.78], "r": [200, 900]}]};
-const COL=['#c8544f','#4a78b0','#e5b63f','#5b9760','#dd8547','#6bb8bd','#e59db4','#4d4653','#9377b8','#3d6f52','#8b3a4d','#34507f'];
+const COL=['#c8544f','#4a78b0','#e5b63f','#5b9760','#dd8547','#6bb8bd','#e59db4','#4d4653','#9377b8','#7a4a30','#8b3a4d','#34507f'];
 // Raidalliset värit: samat vinoraidat kerässä ja langassa
-const STRIPED={7:'#f8f2ea',9:'#d5dd84',10:'#f3bfc8',11:'#ecd184'}; // värin numero: toinen väri
-const NAME=['punainen','sininen','keltainen','vihreä','oranssi','turkoosi','pinkki','mustavalkoinen','violetti','vihreäraidallinen','viininpunaraidallinen','sinikeltainen'];
+const STRIPED={7:'#f8f2ea',9:'#f4c795',10:'#f3bfc8',11:'#ecd184'}; // värin numero: toinen väri
+const NAME=['punainen','sininen','keltainen','vihreä','oranssi','turkoosi','pinkki','mustavalkoinen','violetti','ruskearaidallinen','viininpunaraidallinen','sinikeltainen'];
 const SIZES=['6','8','9x11','9x13'],DIFF=['Helppo','Keskitaso','Vaikea'],$=i=>document.getElementById(i),svg=$('board'),KEY='pampulat-3';
 const dim=k=>k.includes('x')?k.split('x').map(Number):[+k,+k],label=k=>dim(k).join('×'),kd=(s,d)=>s+'-'+d;
 let st={size:'6',diff:0,cur:{},v:2};
